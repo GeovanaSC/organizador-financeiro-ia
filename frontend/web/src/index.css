@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0b0617;
+  --bg-glow: radial-gradient(circle at top, rgba(168, 85, 247, 0.22), transparent 55%);
+  --surface-card: rgba(29, 17, 56, 0.88);
+  --surface-elevated: rgba(49, 29, 92, 0.72);
+  --border-subtle: rgba(196, 181, 253, 0.24);
+  --accent-primary: #a855f7;
+  --accent-secondary: #c084fc;
+  --text-primary: #f5f3ff;
+  --text-muted: #c4b5fd;
+  --radius-card: 1rem;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -16px;
+  z-index: -2;
+  background: url("/imagem-ilustrativa.png") center / cover no-repeat;
+  filter: blur(8px);
+  transform: scale(1.04);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at top, rgba(168, 85, 247, 0.35), transparent 55%),
+    rgba(11, 6, 23, 0.72);
+  pointer-events: none;
+}
+
+.card-figma {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  box-shadow: 0 12px 32px -16px rgba(15, 6, 36, 0.85);
+}
